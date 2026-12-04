@@ -33,10 +33,10 @@ public sealed class AnalyticalParityTests
         AssertRoots(Roots.V0_0_8.Analytical.FindRootsQuartic(3d, 5d, -5d, -5d, 2d), new[] { -2d, -1d, 1d / 3d, 1d }, 2e-14);
     }
 
-    private static void AssertRoots<T>(Roots.RootSet<T> actual, params T[] expected)
+    private static void AssertRoots<T>(Roots.Roots<T> actual, params T[] expected)
         where T : System.Numerics.IFloatingPointIeee754<T> => AssertRoots(actual, expected, T.CreateChecked(1e-12));
 
-    private static void AssertRoots<T>(Roots.RootSet<T> actual, T[] expected, T tolerance)
+    private static void AssertRoots<T>(Roots.Roots<T> actual, T[] expected, T tolerance)
         where T : System.Numerics.IFloatingPointIeee754<T>
     {
         Assert.Equal(expected.Length, actual.Count);
@@ -44,4 +44,12 @@ public sealed class AnalyticalParityTests
             Assert.True(T.Abs(actual[i] - expected[i]) <= tolerance,
                 $"root[{i}] expected {expected[i]}, actual {actual[i]}, tolerance {tolerance}");
     }
-}
+    [Fact]
+    public void RootsCollectionStaysSortedUniqueAndTracksCountKind()
+    {
+        var roots=Roots.Roots<double>.Single(1d).AddNewRoot(1d).AddNewRoot(0d).AddNewRoot(3d).AddNewRoot(2d);
+        Assert.Equal(Roots.RootCount.Four,roots.Kind);
+        Assert.Equal(new[]{0d,1d,2d,3d},roots.Values);
+        Assert.Equal(roots.Values,roots.AddNewRoot(2d).Values);
+        Assert.Equal(Roots.RootCount.No,Roots.Roots<double>.Empty.Kind);
+    }}

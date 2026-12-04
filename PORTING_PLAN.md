@@ -23,7 +23,7 @@ The larger port graph uses both roots releases: roots 0.0.6 is required under fl
 
 ## Licensing and attribution
 
-The pinned upstream manifests and license files identify BSD-2-Clause. The target contains the reviewed BSD-2-Clause license and a third-party notice inventory. This records source evidence and attribution handling; it is not a legal interpretation. Recheck notices if additional dependencies or copied algorithm material are introduced.
+Both pinned manifests and root license files identify BSD-2-Clause; the repository retains that license. The Brent module has a separate file header offering Apache-2.0 or MIT; the isolated C# adaptation follows the MIT option and carries `LICENSES/MIT-Brent.txt`. The eigen module credits a JAMA-derived implementation; NIST states JAMA was released to the public domain, and the C# file preserves the upstream credits. See `THIRD_PARTY_NOTICES.md`; these are source-evidence notes, not legal advice.
 
 ## C# structure and current implementation state
 
@@ -32,14 +32,14 @@ The pinned upstream manifests and license files identify BSD-2-Clause. The targe
 - `docs/ROOTS_BASELINE_COMPARISON.md`: version changes and parity status.
 - `Roots.sln`: library and test projects targeting .NET 8.
 
-Analytical solver families have an initial implementation and representative fixtures. Shared convergence contracts, interval helpers, secant, Newton-Raphson, regula falsi, Brent, inverse quadratic, Sturm, parabola reconstruction, and debug iteration counts have starter parity coverage. General quartic behavior still needs baseline-specific classification parity; eigen and full Rust test translation remain outstanding. See the comparison document for details.
+Analytical solver families have an initial implementation and representative fixtures. Shared convergence contracts, interval helpers, secant, Newton-Raphson, regula falsi, Brent, inverse quadratic, Sturm, parabola reconstruction, and debug iteration counts have starter parity coverage. The main APIs and source-specific quartic classification are now implemented, but broader analytical fixtures and full Rust test translation remain outstanding. See the comparison document for details.
 
 ## Milestones
 
 1. **Baseline/API inventory:** complete; tags and commits pinned, module/API differences documented.
-2. **Analytical parity:** in progress; generic analytical solver surface exists; widen fixtures and reproduce both quartic algorithms/classifications.
-3. **Numerical contracts and methods:** in progress; `SearchError`, convergence policies, sample/interval helpers, Newton-Raphson, regula falsi, secant, Brent, inverse quadratic, and Sturm are started. Complete eigen behavior in both namespaces and broaden numerical fixtures.
-4. **Full behavioral QA:** translate and run both Rust baseline test suites; resolve or document every intentional difference.
+2. **Analytical parity:** both baseline quartic classification paths and the Rust-compatible signed `powf(1/3)` cubic path are implemented; broaden analytical fixtures and verify all edge cases against tags.
+3. **Numerical contracts and methods:** in progress; `SearchError`, convergence policies, sample/interval helpers, Newton-Raphson, regula falsi, secant, Brent, inverse quadratic, and Sturm are started. Broaden numerical fixtures and compare the complete API behaviors across both baseline wrappers.
+4. **Full behavioral QA:** translate and run both Rust baseline test suites; resolve or document every intentional difference. The Rust suites could not be run in this environment because `cargo` is unavailable.
 5. **Release preparation:** review package metadata, docs, upstream attribution and downstream dual-version consumption.
 
 ## First-phase non-goals

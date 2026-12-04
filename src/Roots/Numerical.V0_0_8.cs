@@ -5,10 +5,11 @@ namespace Roots.V0_0_8 {
 
 public static class Numerical
 {
+    public static IReadOnlyList<double> FindRootsEigen(IReadOnlyList<double> coefficients) => EigenCore.FindRoots(coefficients);
     public static IReadOnlyList<SearchResult<T>> FindRootsSturm<T>(IReadOnlyList<T> coefficients, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => SturmCore<T>.Find(coefficients, convergence);
     public static SearchResult<T> FindRootSecant<T>(T first, T second, Func<T,T> f, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => NumericalCore<T>.Secant(first, second, f, convergence);
     public static SearchResult<T> FindRootNewtonRaphson<T>(T start, Func<T,T> f, Func<T,T> derivative, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => NumericalCore<T>.NewtonRaphson(start, f, derivative, convergence);
-    public static SearchResult<T> FindRootBrent<T>(T a, T b, Func<T,T> f, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => NumericalCore<T>.Brent(a, b, f, convergence);
+    public static SearchResult<T> FindRootBrent<T>(T a, T b, Func<T,T> f, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => BrentCore<T>.FindRoot(a, b, f, convergence);
     public static SearchResult<T> FindRootInverseQuadratic<T>(T a, T b, Func<T,T> f, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => NumericalCore<T>.InverseQuadratic(a, b, f, convergence);    public static SearchResult<T> FindRootRegulaFalsi<T>(T a, T b, Func<T,T> f, Convergency<T> convergence) where T : IFloatingPointIeee754<T> => NumericalCore<T>.RegulaFalsi(a, b, f, convergence);
 }
 }
