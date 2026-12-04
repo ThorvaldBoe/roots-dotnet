@@ -52,4 +52,6 @@ public sealed class AnalyticalParityTests
         Assert.Equal(new[]{0d,1d,2d,3d},roots.Values);
         Assert.Equal(roots.Values,roots.AddNewRoot(2d).Values);
         Assert.Equal(Roots.RootCount.No,Roots.Roots<double>.Empty.Kind);
-    }}
+        Assert.Throws<InvalidOperationException>(()=>roots.AddNewRoot(4d));
+    }
+}

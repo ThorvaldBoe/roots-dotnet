@@ -21,7 +21,12 @@ public sealed class Roots<T> where T : IFloatingPointIeee754<T>
     public static Roots<T> Single(T value) => new(new[] { value });
     public T this[int index] => _values[index];
 
-    public Roots<T> AddNewRoot(T value) => new(_values.Append(value));
+    public Roots<T> AddNewRoot(T value)
+    {
+        if (_values.Contains(value)) return this;
+        if (_values.Length == 4) throw new InvalidOperationException("Cannot add root");
+        return new(_values.Append(value));
+    }
 }
 
 internal static class AnalyticalCore<T> where T : IFloatingPointIeee754<T>

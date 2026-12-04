@@ -15,7 +15,7 @@ A generic real-root solver library. Its analytical modules solve linear, quadrat
 
 The supplied source-code snapshot estimates are 2,058 production LOC / 695 test LOC / 36 tests for 0.0.6 and 2,049 production LOC / 711 test LOC / 36 tests for 0.0.8. Rechecking the pinned source trees found 38 `#[test]` attributes per baseline, all inline in `src/`; the definitions use a different counting method and should be reconciled before serving as port-completion metrics. See [baseline comparison](docs/ROOTS_BASELINE_COMPARISON.md).
 
-Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The current parity suite has thirteen xUnit test methods and is not full parity coverage.
+Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The current parity suite has twenty-six xUnit test methods and is not full parity coverage.
 
 ## Dependency and duplicated-version considerations
 
@@ -32,13 +32,13 @@ Both pinned manifests and root license files identify BSD-2-Clause; the reposito
 - `docs/ROOTS_BASELINE_COMPARISON.md`: version changes and parity status.
 - `Roots.sln`: library and test projects targeting .NET 8.
 
-Analytical solver families have an initial implementation and representative fixtures. Shared convergence contracts, interval helpers, secant, Newton-Raphson, regula falsi, Brent, inverse quadratic, Sturm, parabola reconstruction, and debug iteration counts have starter parity coverage. The main APIs and source-specific quartic classification are now implemented, but broader analytical fixtures and full Rust test translation remain outstanding. See the comparison document for details.
+All public analytical and numerical solver families are implemented in both versioned namespaces. The 26-test C# suite covers key source fixtures, including numerical errors, iteration counts, both quartic classifications, Sturm, and eigen limitations. Broader fixtures and full Rust test translation remain outstanding. See the comparison document for details.
 
 ## Milestones
 
 1. **Baseline/API inventory:** complete; tags and commits pinned, module/API differences documented.
 2. **Analytical parity:** both baseline quartic classification paths and the Rust-compatible signed `powf(1/3)` cubic path are implemented; broaden analytical fixtures and verify all edge cases against tags.
-3. **Numerical contracts and methods:** in progress; `SearchError`, convergence policies, sample/interval helpers, Newton-Raphson, regula falsi, secant, Brent, inverse quadratic, and Sturm are started. Broaden numerical fixtures and compare the complete API behaviors across both baseline wrappers.
+3. **Numerical contracts and methods:** all public method families are implemented in both namespaces. Broaden numerical fixtures and compare complete API behavior across both baseline wrappers.
 4. **Full behavioral QA:** translate and run both Rust baseline test suites; resolve or document every intentional difference. The Rust suites could not be run in this environment because `cargo` is unavailable.
 5. **Release preparation:** review package metadata, docs, upstream attribution and downstream dual-version consumption.
 

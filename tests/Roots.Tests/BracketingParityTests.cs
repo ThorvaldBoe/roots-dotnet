@@ -47,4 +47,26 @@ public sealed class BracketingParityTests
         var brent = new Roots.DebugConvergency<double>(1e-15,30,log);
         Roots.V0_0_8.Numerical.FindRootBrent(10d,0d,f,brent);
         Assert.Equal(10,brent.IterationCount);
-    }}
+    }
+
+    [Fact]
+    public void RemainingIterationCountsMatchBothSignsAndRegulaFalsi()
+    {
+        Func<double,double> f=x=>x*x-1d;
+        Func<double,double> derivative=x=>2d*x;
+        var log=new StringWriter();
+        var brent=new Roots.DebugConvergency<double>(1e-15,30,log);
+        var left=Roots.V0_0_6.Numerical.FindRootBrent(-10d,0d,f,brent);
+        Assert.True(left.IsSuccess);
+        Assert.Equal(10,brent.IterationCount);
+        var newton=new Roots.DebugConvergency<double>(1e-15,30,log);
+        Assert.True(Roots.V0_0_8.Numerical.FindRootNewtonRaphson(-10d,f,derivative,newton).IsSuccess);
+        Assert.Equal(8,newton.IterationCount);
+        var regula=new Roots.DebugConvergency<double>(1e-15,30,log);
+        Assert.True(Roots.V0_0_6.Numerical.FindRootRegulaFalsi(10d,0d,f,regula).IsSuccess);
+        Assert.Equal(11,regula.IterationCount);
+        var inverse=new Roots.DebugConvergency<double>(1e-15,30,log);
+        Assert.True(Roots.V0_0_8.Numerical.FindRootInverseQuadratic(10d,0d,f,inverse).IsSuccess);
+        Assert.Equal(0,inverse.IterationCount);
+    }
+}
