@@ -9,7 +9,16 @@ Required baselines:
 A numerical root-finding library for real roots of one-variable equations. The source separates analytical polynomial solvers from iterative numerical methods and shared floating-point and convergence abstractions. Major modules include analytical linear, quadratic, cubic, biquadratic, and quartic solvers; numerical Brent, Newton-Raphson, secant, regula falsi, inverse quadratic, eigen/Sturm methods; intervals, samples, and convergence policies.
 
 ## Initial source scope
-Source-code snapshots (recheck against the recorded tags): 0.0.6 — 2,058 production LOC, 695 test LOC, 36 tests; 0.0.8 — 2,049 production LOC, 711 test LOC, 36 tests.
+Original supplied snapshots (counting method unspecified): 0.0.6 — 2,058 production LOC, 695 test LOC, 36 tests; 0.0.8 — 2,049 production LOC, 711 test LOC, 36 tests. Static rechecking found 38 test attributes in each baseline.
+
+Rechecked Rust source inventory at each pinned tag using raw physical line counts:
+
+| Baseline | `src/` Rust files / physical lines | `tests/` Rust files / physical lines | Static test attributes |
+|---|---:|---:|---:|
+| 0.0.6 | 22 / 4,075 | 0 / 0 | 38 (all under `src/`) |
+| 0.0.8 | 22 / 4,083 | 0 / 0 | 38 (all under `src/`) |
+
+Physical lines include blank lines, comments, documentation, and inline unit tests; they are a transparent file-line inventory, not normalized production/test SLOC. Test attributes were counted statically; the Rust suites were not run. Confirm why the supplied snapshots report 36 tests before using those counts for parity planning.
 
 Use both Rust suites as behavioral QA. Port root ordering, repeated-root behavior, convergence/failure cases, interval handling, and precision assertions. Keep tolerances and baseline-specific test groups explicit. Passing Rust tests alone does not establish C# parity.
 
