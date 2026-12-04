@@ -78,5 +78,34 @@ public sealed class BracketingParityTests
         var inverse=new Roots.DebugConvergency<double>(1e-15,30,log);
         Assert.True(Roots.V0_0_8.Numerical.FindRootInverseQuadratic(10d,0d,f,inverse).IsSuccess);
         Assert.Equal(0,inverse.IterationCount);
+
+        var secantPositive=new Roots.DebugConvergency<double>(1e-15,30,log);
+        var positiveSecant=Roots.V0_0_6.Numerical.FindRootSecant(10d,0d,f,secantPositive);
+        Assert.True(positiveSecant.IsSuccess);
+        Assert.InRange(Math.Abs(positiveSecant.Value!-1d),0d,1e-15);
+        Assert.Equal(12,secantPositive.IterationCount);
+
+        var secantNegative=new Roots.DebugConvergency<double>(1e-15,30,log);
+        var negativeSecant=Roots.V0_0_8.Numerical.FindRootSecant(-10d,0d,f,secantNegative);
+        Assert.True(negativeSecant.IsSuccess);
+        Assert.InRange(Math.Abs(negativeSecant.Value!+1d),0d,1e-15);
+        Assert.Equal(12,secantNegative.IterationCount);
+
+        var secantFlat=new Roots.DebugConvergency<double>(1e-15,30,log);
+        var flatSecant=Roots.V0_0_6.Numerical.FindRootSecant(10d,-10d,f,secantFlat);
+        Assert.Equal(Roots.SearchError.ZeroDerivative,flatSecant.Error);
+        Assert.Equal(0,secantFlat.IterationCount);
+
+        var regulaNegative=new Roots.DebugConvergency<double>(1e-15,30,log);
+        var negativeRegula=Roots.V0_0_8.Numerical.FindRootRegulaFalsi(-10d,0d,f,regulaNegative);
+        Assert.True(negativeRegula.IsSuccess);
+        Assert.InRange(Math.Abs(negativeRegula.Value!+1d),0d,1e-15);
+        Assert.Equal(11,regulaNegative.IterationCount);
+
+        var regulaUnbracketed=new Roots.DebugConvergency<double>(1e-15,30,log);
+        var failedRegula=Roots.V0_0_6.Numerical.FindRootRegulaFalsi(10d,20d,f,regulaUnbracketed);
+        Assert.Equal(Roots.SearchError.NoBracketing,failedRegula.Error);
+        Assert.Equal("Bracketing Error",failedRegula.Error!.Value.ToDisplayString());
+        Assert.Equal(0,regulaUnbracketed.IterationCount);
     }
 }
