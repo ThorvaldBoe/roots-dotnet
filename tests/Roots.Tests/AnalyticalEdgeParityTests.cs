@@ -18,6 +18,9 @@ public sealed class AnalyticalEdgeParityTests
         AssertRoots(Roots.V0_0_6.Analytical.FindRootsQuadratic(1e-20f,-1f,-1e-30f),new[]{-1e-30f,1e20f},0f);
         AssertRoots(Roots.V0_0_8.Analytical.FindRootsQuadratic(1e-20f,-1f,1f),new[]{1f,1e20f},0f);
         AssertRoots(Roots.V0_0_6.Analytical.FindRootsQuadratic(1f,-1e15f,-1f),new[]{-1e-15f,1e15f},0f);
+        AssertRoots(Roots.V0_0_8.Analytical.FindRootsQuadratic(-1e-20f,1f,1e-30f),new[]{-1e-30f,1e20f},0f);
+        AssertRoots(Roots.V0_0_6.Analytical.FindRootsQuadratic(1e-20f,-1f,1f),new[]{1f,1e20f},0f);
+        AssertRoots(Roots.V0_0_8.Analytical.FindRootsQuadratic(-1f,1e15f,1f),new[]{-1e-15f,1e15f},0f);
     }
 
     [Fact]
