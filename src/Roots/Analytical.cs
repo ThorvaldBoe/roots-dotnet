@@ -153,6 +153,3 @@ internal static class AnalyticalCore<T> where T : IFloatingPointIeee754<T>
 
 
 }
-
-
-

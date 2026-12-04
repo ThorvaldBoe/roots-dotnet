@@ -15,7 +15,7 @@ A generic real-root solver library. Its analytical modules solve linear, quadrat
 
 The supplied source-code snapshot estimates are 2,058 production LOC / 695 test LOC / 36 tests for 0.0.6 and 2,049 production LOC / 711 test LOC / 36 tests for 0.0.8. Rechecking the pinned source trees found 38 `#[test]` attributes per baseline, all inline in `src/`; the definitions use a different counting method and should be reconciled before serving as port-completion metrics. See [baseline comparison](docs/ROOTS_BASELINE_COMPARISON.md).
 
-Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The current starter suite has six xUnit test methods and is not full parity coverage.
+Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The current parity suite has thirteen xUnit test methods and is not full parity coverage.
 
 ## Dependency and duplicated-version considerations
 
@@ -32,13 +32,13 @@ The pinned upstream manifests and license files identify BSD-2-Clause. The targe
 - `docs/ROOTS_BASELINE_COMPARISON.md`: version changes and parity status.
 - `Roots.sln`: library and test projects targeting .NET 8.
 
-Analytical solver families have an initial implementation and representative fixtures. Shared convergence contracts, interval helpers, secant, Newton-Raphson, and regula falsi also have starter parity coverage. General quartic behavior still needs baseline-specific classification parity; Brent, inverse quadratic interpolation, eigen, Sturm, debug convergence, and full Rust test translation remain outstanding. See the comparison document for details.
+Analytical solver families have an initial implementation and representative fixtures. Shared convergence contracts, interval helpers, secant, Newton-Raphson, regula falsi, Brent, inverse quadratic, Sturm, parabola reconstruction, and debug iteration counts have starter parity coverage. General quartic behavior still needs baseline-specific classification parity; eigen and full Rust test translation remain outstanding. See the comparison document for details.
 
 ## Milestones
 
 1. **Baseline/API inventory:** complete; tags and commits pinned, module/API differences documented.
 2. **Analytical parity:** in progress; generic analytical solver surface exists; widen fixtures and reproduce both quartic algorithms/classifications.
-3. **Numerical contracts and methods:** in progress; `SearchError`, convergence policies, sample/interval helpers, Newton-Raphson, regula falsi, and secant are started. Complete Brent, inverse quadratic, eigen and Sturm behavior in both namespaces.
+3. **Numerical contracts and methods:** in progress; `SearchError`, convergence policies, sample/interval helpers, Newton-Raphson, regula falsi, secant, Brent, inverse quadratic, and Sturm are started. Complete eigen behavior in both namespaces and broaden numerical fixtures.
 4. **Full behavioral QA:** translate and run both Rust baseline test suites; resolve or document every intentional difference.
 5. **Release preparation:** review package metadata, docs, upstream attribution and downstream dual-version consumption.
 

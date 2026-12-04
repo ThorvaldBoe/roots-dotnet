@@ -35,5 +35,10 @@ public sealed class NumericalParityTests
         Assert.True(bracketed.Contains(1d));
         Assert.False(bracketed.Contains(3d));
     }
-}
-
+    [Fact]
+    public void SearchErrorsRetainRustDisplayTextAndGuardMissingValues()
+    {
+        var result = Roots.SearchResult<double>.Failure(Roots.SearchError.NoBracketing);
+        Assert.Equal("Bracketing Error", result.Error!.Value.ToDisplayString());
+        Assert.Throws<InvalidOperationException>(() => _ = result.Value);
+    }}

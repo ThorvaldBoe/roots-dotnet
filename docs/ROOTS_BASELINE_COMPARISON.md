@@ -4,8 +4,8 @@ The source checkouts remain unmodified at the required tags:
 
 | Rust baseline | Tag commit | Rust test attributes in `src/` | Current C# status |
 |---|---|---:|---|
-| 0.0.6 | `d086482984f5cf6704130aa181ba4efaf87dadb5` | 38 | Analytical API surface and initial parity fixtures |
-| 0.0.8 | `3caf9740f66aa213468136dea7a59d04a33cc0a7` | 38 | Analytical API surface and initial parity fixtures |
+| 0.0.6 | `d086482984f5cf6704130aa181ba4efaf87dadb5` | 38 | Analytical and numerical solver surface with starter parity fixtures |
+| 0.0.8 | `3caf9740f66aa213468136dea7a59d04a33cc0a7` | 38 | Analytical and numerical solver surface with starter parity fixtures |
 
 ## Version differences to preserve
 
@@ -17,9 +17,9 @@ Do not merge the baseline identities just because their source trees are similar
 
 `src/Roots/Analytical.cs` contains shared generic real-root primitives; versioned public wrappers live under `Roots.V0_0_6` and `Roots.V0_0_8`. It currently provides the linear, quadratic, cubic (depressed, normalized, and general), biquadratic, and quartic (depressed and general) analytical solver families for `float`/`double` via .NET generic math. Results are sorted and exact-unique.
 
-The general quartic currently uses a depressed-quartic reduction shared by both wrappers. It has passed the current representative fixtures but has **not** yet reproduced the upstream version-specific discriminant classification or the complete quartic fixture matrix. Do not treat quartic parity as complete. The current C# tests are a starter set (6 xUnit test methods), not translations of all 38 Rust test attributes per baseline.
+The general quartic currently uses a depressed-quartic reduction shared by both wrappers. It has passed the current representative fixtures but has **not** yet reproduced the upstream version-specific discriminant classification or the complete quartic fixture matrix. Do not treat quartic parity as complete. The current C# suite contains 13 xUnit tests, including source-derived solver, failure, iteration-count, and Sturm fixtures; it is not a translation of all 38 Rust test attributes per baseline.
 
-The numerical core now contains `IConvergency<T>`, `SimpleConvergency<T>`, public `Sample<T>`/`Interval<T>` helpers, secant, Newton-Raphson, and regula falsi. Brent, inverse quadratic interpolation, eigen, Sturm, `Parabola`, `DebugConvergency`, and detailed iteration-count parity remain outstanding. Error behavior and mutable convergence policy must be compared against both baselines.
+The numerical core now contains `Convergency<T>`, `SimpleConvergency<T>`, `DebugConvergency<T>`, `Sample<T>`/`Interval<T>`, secant, Newton-Raphson, regula falsi, Brent, inverse quadratic interpolation, `Parabola<T>`, and the recursive Sturm root finder. Representative iteration counts match the pinned cases (secant 12, Newton-Raphson 8, Brent 10). Eigen decomposition remains unimplemented. The Sturm tests include the upstream quartic fixture that intentionally finds no roots. Full numerical/API behavior still requires wider comparison against both baselines.
 
 ## QA discipline
 
