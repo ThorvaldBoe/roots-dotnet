@@ -1,0 +1,26 @@
+# Roots baseline comparison and C# parity status
+
+The source checkouts remain unmodified at the required tags:
+
+| Rust baseline | Tag commit | Rust test attributes in `src/` | Current C# status |
+|---|---|---:|---|
+| 0.0.6 | `d086482984f5cf6704130aa181ba4efaf87dadb5` | 38 | Analytical API surface and initial parity fixtures |
+| 0.0.8 | `3caf9740f66aa213468136dea7a59d04a33cc0a7` | 38 | Analytical API surface and initial parity fixtures |
+
+## Version differences to preserve
+
+The exported analytical function names and signatures are otherwise the same across these tags. Version 0.0.8 newly re-exports `SearchError` at the crate root. Its iterative callback bounds changed from `Fn` to `FnMut` in Brent, inverse quadratic, Newton-Raphson, regula falsi, and secant. Rust's closure-call bound has no direct C# equivalent: `Func<T,T>` permits captured mutable state. The quartic implementation also removes debug output and changes the no-real-roots classification to `discriminant > 0 && (pp > 0 || dd > 0)`. A sensitive repeated-root fixture was added in 0.0.8.
+
+Do not merge the baseline identities just because their source trees are similar. VTracer consumes roots 0.0.8 through flo_curves 0.8.0; VisionCortex consumes roots 0.0.6 through flo_curves 0.3.1.
+
+## Current C# implementation
+
+`src/Roots/Analytical.cs` contains shared generic real-root primitives; versioned public wrappers live under `Roots.V0_0_6` and `Roots.V0_0_8`. It currently provides the linear, quadratic, cubic (depressed, normalized, and general), biquadratic, and quartic (depressed and general) analytical solver families for `float`/`double` via .NET generic math. Results are sorted and exact-unique.
+
+The general quartic currently uses a depressed-quartic reduction shared by both wrappers. It has passed the current representative fixtures but has **not** yet reproduced the upstream version-specific discriminant classification or the complete quartic fixture matrix. Do not treat quartic parity as complete. The current C# tests are a starter set (6 xUnit test methods), not translations of all 38 Rust test attributes per baseline.
+
+The numerical core now contains `IConvergency<T>`, `SimpleConvergency<T>`, public `Sample<T>`/`Interval<T>` helpers, secant, Newton-Raphson, and regula falsi. Brent, inverse quadratic interpolation, eigen, Sturm, `Parabola`, `DebugConvergency`, and detailed iteration-count parity remain outstanding. Error behavior and mutable convergence policy must be compared against both baselines.
+
+## QA discipline
+
+Translate fixture intent from each pinned tag into baseline-labeled C# tests. Preserve exact root ordering and uniqueness, repeated-root count, failure results, and tolerances. Where an algorithm changes across tags, test both versions independently. The supplied source-snapshot counts (2,058/695/36 and 2,049/711/36) still require a method-consistent recount at the exact tags; the 38 Rust test attributes reported above are a static attribute count, not a test-run count.

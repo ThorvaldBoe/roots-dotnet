@@ -1,5 +1,7 @@
 # roots-dotnet
 
-Independent C# porting project for [the upstream Rust repository](https://github.com/vorot/roots).
+A C# port of [vorot/roots](https://github.com/vorot/roots), preserving the 0.0.6 and 0.0.8 baselines as separate namespaces.
 
-This repository currently contains planning documentation and its initial license/notice files; no C# implementation has been added. License profile: BSD-2-Clause. See [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [PORTING_PLAN.md](PORTING_PLAN.md).
+The port is in progress. Initial analytical solvers and three iterative methods target .NET 8 and support `float`/`double` through generic math. Several numerical APIs and full baseline parity remain outstanding.
+
+See [PORTING_PLAN.md](PORTING_PLAN.md) and [the baseline comparison](docs/ROOTS_BASELINE_COMPARISON.md) for pinned commits, dependencies, scope, and QA status.

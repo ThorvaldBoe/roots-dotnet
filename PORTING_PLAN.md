@@ -1,54 +1,47 @@
 # roots C# Porting Plan
 
-Upstream: [vorot/roots](https://github.com/vorot/roots)  
-Required baselines:
-- 0.0.6 tag v0.0.6, commit d086482984f5cf6704130aa181ba4efaf87dadb5.
-- 0.0.8 tag v0.0.8, commit 3caf9740f66aa213468136dea7a59d04a33cc0a7.
+Upstream: [vorot/roots](https://github.com/vorot/roots)
+
+## Pinned Rust baselines
+
+- 0.0.6 tag `v0.0.6`, commit `d086482984f5cf6704130aa181ba4efaf87dadb5`.
+- 0.0.8 tag `v0.0.8`, commit `3caf9740f66aa213468136dea7a59d04a33cc0a7`.
 
 ## Responsibilities and modules
-A numerical root-finding library for real roots of one-variable equations. The source separates analytical polynomial solvers from iterative numerical methods and shared floating-point and convergence abstractions. Major modules include analytical linear, quadratic, cubic, biquadratic, and quartic solvers; numerical Brent, Newton-Raphson, secant, regula falsi, inverse quadratic, eigen/Sturm methods; intervals, samples, and convergence policies.
 
-## Initial source scope
-Original supplied snapshots (counting method unspecified): 0.0.6 — 2,058 production LOC, 695 test LOC, 36 tests; 0.0.8 — 2,049 production LOC, 711 test LOC, 36 tests. Static rechecking found 38 test attributes in each baseline.
+A generic real-root solver library. Its analytical modules solve linear, quadratic, biquadratic, cubic, and quartic polynomial equations. Its numerical modules provide Brent, inverse quadratic interpolation, Newton-Raphson, regula falsi, secant, eigenvalue, and Sturm-sequence approaches. Shared numerical abstractions include roots, samples, intervals, convergence policies, and search errors.
 
-Rechecked Rust source inventory at each pinned tag using raw physical line counts:
+## Source scope and behavioral QA
 
-| Baseline | `src/` Rust files / physical lines | `tests/` Rust files / physical lines | Static test attributes |
-|---|---:|---:|---:|
-| 0.0.6 | 22 / 4,075 | 0 / 0 | 38 (all under `src/`) |
-| 0.0.8 | 22 / 4,083 | 0 / 0 | 38 (all under `src/`) |
+The supplied source-code snapshot estimates are 2,058 production LOC / 695 test LOC / 36 tests for 0.0.6 and 2,049 production LOC / 711 test LOC / 36 tests for 0.0.8. Rechecking the pinned source trees found 38 `#[test]` attributes per baseline, all inline in `src/`; the definitions use a different counting method and should be reconciled before serving as port-completion metrics. See [baseline comparison](docs/ROOTS_BASELINE_COMPARISON.md).
 
-Physical lines include blank lines, comments, documentation, and inline unit tests; they are a transparent file-line inventory, not normalized production/test SLOC. Test attributes were counted statically; the Rust suites were not run. Confirm why the supplied snapshots report 36 tests before using those counts for parity planning.
+Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The current starter suite has six xUnit test methods and is not full parity coverage.
 
-Use both Rust suites as behavioral QA. Port root ordering, repeated-root behavior, convergence/failure cases, interval handling, and precision assertions. Keep tolerances and baseline-specific test groups explicit. Passing Rust tests alone does not establish C# parity.
+## Dependency and duplicated-version considerations
 
-## Dependencies and duplicated versions
-roots 0.0.6 is used by flo_curves 0.3.1 through VisionCortex 0.9.3; roots 0.0.8 is used by flo_curves 0.8.0, which VTracer 1.0.0 uses directly. Maintain both roots baselines separately until API and numerical behavior are compared; source-size similarity does not establish equivalence.
+The larger port graph uses both roots releases: roots 0.0.6 is required under flo_curves 0.3.1 / VisionCortex 0.9.3; roots 0.0.8 is required under flo_curves 0.8.0 / VTracer 1.0.0. Keep both public surfaces available under `Roots.V0_0_6` and `Roots.V0_0_8`; do not collapse version identities without checking API and numeric behavior. In 0.0.8, `SearchError` is root-re-exported, five iterative callbacks accept Rust `FnMut`, and quartic debug/classification behavior changed. C# uses `Func<T,T>` and shared `IFloatingPointIeee754<T>` generic math for float/double; these language/runtime mappings need explicit parity review.
 
 ## Licensing and attribution
-The target applies BSD-2-Clause, matching both pinned manifests and identical source license texts. THIRD_PARTY_NOTICES.md records the reviewed third-party notice inventory and provenance limits.
 
-## Proposed C# structure
-## Proposed C# structure
-- src/Roots/: floating-point helpers, analytical solvers, numerical methods, convergence contracts.
-- tests/Roots.Tests/: analytical, iterative, edge-case, and baseline-specific parity suites.
-- docs/baselines/: version comparison, precision policy, and behavior decisions.
-- Roots.sln: library and test projects.
+The pinned upstream manifests and license files identify BSD-2-Clause. The target contains the reviewed BSD-2-Clause license and a third-party notice inventory. This records source evidence and attribution handling; it is not a legal interpretation. Recheck notices if additional dependencies or copied algorithm material are introduced.
+
+## C# structure and current implementation state
+
+- `src/Roots/`: generic math and analytical solvers, with versioned namespaces.
+- `tests/Roots.Tests/`: baseline-labeled behavioral fixtures.
+- `docs/ROOTS_BASELINE_COMPARISON.md`: version changes and parity status.
+- `Roots.sln`: library and test projects targeting .NET 8.
+
+Analytical solver families have an initial implementation and representative fixtures. Shared convergence contracts, interval helpers, secant, Newton-Raphson, and regula falsi also have starter parity coverage. General quartic behavior still needs baseline-specific classification parity; Brent, inverse quadratic interpolation, eigen, Sturm, debug convergence, and full Rust test translation remain outstanding. See the comparison document for details.
 
 ## Milestones
-1. Inventory methods and compare 0.0.6 with 0.0.8.
-2. Define numeric types, root ordering, convergence results, and precision policy.
-3. Port analytical solvers with baseline-specific tests.
-4. Port iterative methods and convergence/failure handling.
-5. Compare C# behavior to both Rust suites and document differences.
+
+1. **Baseline/API inventory:** complete; tags and commits pinned, module/API differences documented.
+2. **Analytical parity:** in progress; generic analytical solver surface exists; widen fixtures and reproduce both quartic algorithms/classifications.
+3. **Numerical contracts and methods:** in progress; `SearchError`, convergence policies, sample/interval helpers, Newton-Raphson, regula falsi, and secant are started. Complete Brent, inverse quadratic, eigen and Sturm behavior in both namespaces.
+4. **Full behavioral QA:** translate and run both Rust baseline test suites; resolve or document every intentional difference.
+5. **Release preparation:** review package metadata, docs, upstream attribution and downstream dual-version consumption.
 
 ## First-phase non-goals
-No C# implementation yet; no alternate-precision or complex-root support; no algorithm redesign; no collapsing versions; no additional license changes without source and attribution review; no upstream changes.
-## QA approach
 
-Use the matching Rust release tests as behavioral reference while porting. Translate test intent and fixtures into C# tests, preserve edge cases, and compare numeric or geometric outputs with explicit, source-informed tolerances. Keep C# tests separate from the Rust suite; passing Rust tests alone does not establish C# parity.
-
-
-## License and notice files applied
-
-Applied profile: BSD-2-Clause. The repository now contains LICENSE and THIRD_PARTY_NOTICES.md. The notice file records the pinned source evidence and third-party material that must be carried forward. No C# implementation has been added.
+No upstream edits, source copying into upstream, complex-root support, algorithm redesign, version collapse, or license change without reviewing actual source and attribution evidence. There is no claim of complete roots parity until all public APIs and baseline tests are addressed.
