@@ -46,3 +46,9 @@ No C# implementation yet; no alternate-precision or complex-root support; no alg
 ## QA approach
 
 Use the matching Rust release tests as behavioral reference while porting. Translate test intent and fixtures into C# tests, preserve edge cases, and compare numeric or geometric outputs with explicit, source-informed tolerances. Keep C# tests separate from the Rust suite; passing Rust tests alone does not establish C# parity.
+
+
+## License readiness proposal
+
+Working profile: BSD-2-Clause, matching both pinned manifests and identical source license texts. Retain the copyright, conditions, and disclaimer as required in source and binary redistributions.
+Pinned evidence: [0.0.6 manifest](https://github.com/vorot/roots/blob/d086482984f5cf6704130aa181ba4efaf87dadb5/Cargo.toml), [0.0.6 license](https://github.com/vorot/roots/blob/d086482984f5cf6704130aa181ba4efaf87dadb5/LICENSE), [0.0.8 manifest](https://github.com/vorot/roots/blob/3caf9740f66aa213468136dea7a59d04a33cc0a7/Cargo.toml), [0.0.8 license](https://github.com/vorot/roots/blob/3caf9740f66aa213468136dea7a59d04a33cc0a7/LICENSE). This is a proposal, not a legal conclusion.
