@@ -31,6 +31,16 @@ public sealed class BracketingParityTests
         Assert.Equal(1d, parabola.A);
         Assert.Equal(0d, parabola.B);
         Assert.Equal(-1d, parabola.C);
+
+        var reversed = Roots.Parabola<double>.FromThreePoints(new(10d, 99d), new(2d, 3d), new(0d, -1d));
+        Assert.Equal(1d, reversed.A);
+        Assert.Equal(0d, reversed.B);
+        Assert.Equal(-1d, reversed.C);
+
+        var mixed = Roots.Parabola<double>.FromThreePoints(new(-3d, 8d), new(2d, 3d), new(0d, -1d));
+        Assert.Equal(1d, mixed.A);
+        Assert.Equal(0d, mixed.B);
+        Assert.Equal(-1d, mixed.C);
     }
     [Fact]
     public void DebugConvergencyMatchesPinnedIterationCounts()
