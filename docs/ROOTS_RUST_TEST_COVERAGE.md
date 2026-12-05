@@ -2,7 +2,7 @@
 
 This map is derived from the inline `#[test]` functions in the exact `v0.0.6` and `v0.0.8` tags. Both tags contain the same 38 test-function names in `src/`; some test inputs or implementation outcomes differ by tag, particularly for quartics. C# methods group several Rust assertions, so counts are not one-to-one.
 
-The C# fixture suite currently has 28 xUnit methods. “Mapped” means the Rust fixture intent and key asserted values/behaviors are represented in C# tests; it does not mean that the Rust test executable has been run. The source checkout is newer than the two pinned tags, so these mappings must continue to use `git show <tag>:<path>` rather than the moving checkout files.
+The C# fixture suite currently has 28 xUnit methods. “Mapped” means the Rust fixture intent and key asserted values/behaviors are represented in C# tests. Both tag-exact inline Rust test harnesses have also been compiled with Rust 1.100.1 using `rustc --test --edition=2015 --target wasm32-wasip1` and executed with Node WASI; each passed 38/38 tests. The source checkout is newer than the two pinned tags, so these mappings and temporary test builds use extracted `git archive <tag>` contents, not the moving checkout files.
 
 ## Analytical fixtures (17 per baseline)
 
@@ -55,6 +55,6 @@ The C# fixture suite currently has 28 xUnit methods. “Mapped” means the Rust
 ## Validation still outstanding
 
 - `dotnet test Roots.sln --no-restore --verbosity quiet` passes all 28 C# test methods in the current target checkout.
-- `cargo` is not installed or discoverable in this environment, so neither pinned upstream Rust test suite has been executed here. The C# mapping is based on static reading of the tagged test source.
+- Native `cargo test --lib` was attempted for v0.0.6 but could not link host build scripts because MSVC `link.exe` is absent. To execute the source tests anyway, the exact `src/lib.rs` test harnesses from both extracted tags were built directly for WASI and run through Node: 38/38 passed for each tag. This bypasses Cargo and the benchmark-only Criterion dependency; native Cargo integration remains unverified.
 - The supplied source-code snapshot counts remain estimates; a consistent LOC/test recount is separate from this test-function mapping.
 - Keep v0.0.6 and v0.0.8 behavior distinct. In particular, maintain separate quartic classification and stderr behavior, and retain the dependency version split used by VisionCortex and VTracer.
