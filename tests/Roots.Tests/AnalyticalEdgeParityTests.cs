@@ -10,6 +10,7 @@ public sealed class AnalyticalEdgeParityTests
         AssertRoots(cubic,new[]{0.7583841816097057d,7.233267996296344d,312537357195212.9d},1e-8);
         var normalized=Roots.V0_0_8.Analytical.FindRootsCubicNormalized(0.0126298310280606d/divisor,-0.100896606408756d/divisor,0.0689539597036461d/divisor);
         AssertRoots(normalized,new[]{312537357195212.4625d},1e-8);
+        AssertRoots(Roots.V0_0_6.Analytical.FindRootsCubicNormalized(0d,-1d,0d),new[]{-1d,0d,1d},1e-15);
     }
 
     [Fact]

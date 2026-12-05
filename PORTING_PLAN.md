@@ -30,6 +30,7 @@ Both pinned manifests and root license files identify BSD-2-Clause; the reposito
 - `src/Roots/`: generic math and analytical solvers, with versioned namespaces.
 - `tests/Roots.Tests/`: baseline-labeled behavioral fixtures.
 - `docs/ROOTS_BASELINE_COMPARISON.md`: version changes and parity status.
+- `docs/ROOTS_RUST_TEST_COVERAGE.md`: pinned Rust test-function to C# fixture mapping.
 - `Roots.sln`: library and test projects targeting .NET 8.
 
 All public analytical and numerical solver families are implemented in both versioned namespaces. The 26-test C# suite covers key source fixtures, including numerical errors, iteration counts, both quartic classifications, Sturm, and eigen limitations. Broader fixtures and full Rust test translation remain outstanding. See the comparison document for details.

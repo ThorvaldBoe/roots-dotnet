@@ -38,7 +38,7 @@ internal static class SturmCore<T> where T : IFloatingPointIeee754<T>
         return roots;
     }
 
-    private static T Evaluate(IReadOnlyList<T> coefficients, T x)
+    internal static T Evaluate(IReadOnlyList<T> coefficients, T x)
     {
         var result = T.Zero;
         var power = T.One;
@@ -50,7 +50,7 @@ internal static class SturmCore<T> where T : IFloatingPointIeee754<T>
         return result + power;
     }
 
-    private static (T Value, T Derivative) EvaluateWithDerivative(IReadOnlyList<T> coefficients, T x)
+    internal static (T Value, T Derivative) EvaluateWithDerivative(IReadOnlyList<T> coefficients, T x)
     {
         var value = T.Zero; var derivative = T.Zero; var power = T.One; var derivativePower = T.Zero; var degree = T.Zero;
         for (var i = coefficients.Count - 1; i >= 0; i--)
@@ -64,7 +64,7 @@ internal static class SturmCore<T> where T : IFloatingPointIeee754<T>
         return (value + power, derivative + degree * derivativePower);
     }
 
-    private static T[] DerivativeCoefficients(IReadOnlyList<T> p)
+    internal static T[] DerivativeCoefficients(IReadOnlyList<T> p)
     {
         var result = p.Take(p.Count - 1).ToArray();
         var n = T.CreateChecked(p.Count); var multiplier = T.One;
