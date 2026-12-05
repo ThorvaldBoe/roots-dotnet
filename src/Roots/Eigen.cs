@@ -1,11 +1,23 @@
 namespace Roots;
 
 // JAMA-derived companion-matrix eigenvalue method. See THIRD_PARTY_NOTICES.md for provenance.
-internal sealed class EigenMatrix(int size)
+public sealed class Matrix(int size)
 {
     internal int Size { get; } = size;
     private readonly double[,] _data = new double[size, size];
-    internal double this[int row, int column] { get => _data[row, column]; set => _data[row, column] = value; }
+    public double this[int row, int column] { get => _data[row, column]; set => _data[row, column] = value; }
+
+    public override string ToString()
+    {
+        var text = new System.Text.StringBuilder("{");
+        for (var row = 0; row < Size; row++)
+        {
+            for (var column = 0; column < Size; column++)
+                text.Append(this[column, row].ToString("F3", System.Globalization.CultureInfo.InvariantCulture)).Append(' ');
+            text.Append('\n');
+        }
+        return text.Append('}').ToString();
+    }
 }
 
 internal static class EigenCore
@@ -26,10 +38,10 @@ internal static class EigenCore
     {
         var n = coefficients.Count;
         if (n == 0) return Array.Empty<double>();
-        var matrix = new EigenMatrix(n);
+        var matrix = new Matrix(n);
         for (var i = 0; i < n - 1; i++) matrix[i + 1, i] = 1d;
         for (var i = 0; i < n; i++) matrix[i, n - 1] = -coefficients[i];
-        var h = new EigenMatrix(n); var v = new EigenMatrix(n);
+        var h = new Matrix(n); var v = new Matrix(n);
         var real = new double[n]; var imaginary = new double[n];
         for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) h[i, j] = matrix[i, j];
         Orthes(matrix, h, v);
@@ -39,7 +51,7 @@ internal static class EigenCore
         return roots;
     }
 
-    private static void Hqr2(int nInput, EigenMatrix h, EigenMatrix v, double[] d, double[] e)
+    internal static void Hqr2(int nInput, Matrix h, Matrix v, double[] d, double[] e)
     {
         var nn = nInput; var n = nn - 1; const int low = 0; var high = nn - 1;
         var eps = Math.Pow(2d, -52d); var exshift = 0d;
@@ -271,7 +283,7 @@ internal static class EigenCore
         }
     }
 
-    private static void Orthes(EigenMatrix source, EigenMatrix h, EigenMatrix v)
+    internal static void Orthes(Matrix source, Matrix h, Matrix v)
     {
         var n = source.Size; const int low = 0; var high = n - 1;
         var m = low + 1; var ort = new double[n];

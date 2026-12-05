@@ -15,7 +15,7 @@ A generic real-root solver library. Its analytical modules solve linear, quadrat
 
 The supplied source-code snapshot estimates are 2,058 production LOC / 695 test LOC / 36 tests for 0.0.6 and 2,049 production LOC / 711 test LOC / 36 tests for 0.0.8. Rechecking the pinned source trees found 38 `#[test]` attributes per baseline, all inline in `src/`; the definitions use a different counting method and should be reconciled before serving as port-completion metrics. See [baseline comparison](docs/ROOTS_BASELINE_COMPARISON.md).
 
-Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The C# suite has 28 xUnit methods, and the test-function map covers all 38 inline Rust test functions found in each pinned tag. Both tag-exact Rust test harnesses also pass under a direct `rustc --test` WASI build; native `cargo test` remains unavailable because the machine has no MSVC linker. See [the coverage map](docs/ROOTS_RUST_TEST_COVERAGE.md).
+Use both pinned Rust test suites as behavioral references. Translate tests into baseline-specific C# tests and retain the source-informed precision assertions, ordering, duplicate-root handling, and error conditions. The C# suite has 29 xUnit methods, and the test-function map covers all 38 inline Rust test functions found in each pinned tag. Both tag-exact Rust test harnesses also pass under a direct `rustc --test` WASI build; native `cargo test` remains unavailable because the machine has no MSVC linker. See [the coverage map](docs/ROOTS_RUST_TEST_COVERAGE.md).
 
 ## Dependency and duplicated-version considerations
 
@@ -33,7 +33,7 @@ Both pinned manifests and root license files identify BSD-2-Clause; the reposito
 - `docs/ROOTS_RUST_TEST_COVERAGE.md`: pinned Rust test-function to C# fixture mapping.
 - `Roots.sln`: library and test projects targeting .NET 8.
 
-All public analytical and numerical solver families are implemented in both versioned namespaces. The 28-test C# suite maps the inline source fixtures, including numerical errors, iteration counts, both quartic classifications, Sturm, and eigen limitations. The two pinned Rust test harnesses each pass 38/38 tests. See the comparison and coverage documents for validation details.
+All public analytical and numerical APIs, including the low-level eigen Matrix/Orthes/Hqr2 surface, are represented in the C# target. The 29-test C# suite maps the inline source fixtures, including numerical errors, iteration counts, both quartic classifications, Sturm, and eigen limitations. The two pinned Rust test harnesses each pass 38/38 tests. See the comparison and coverage documents for validation details.
 
 ## Milestones
 
