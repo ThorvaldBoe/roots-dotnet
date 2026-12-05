@@ -26,6 +26,8 @@ public sealed class AnalyticalParityTests
         AssertRoots(Roots.V0_0_8.Analytical.FindRootsCubic(1f, 0f, 0f, 0f), 0f);
         AssertRoots(Roots.V0_0_6.Analytical.FindRootsCubicDepressed(0f, 0f), 0f);
         AssertRoots(Roots.V0_0_8.Analytical.FindRootsCubicNormalized(0f, 0f, 0f), 0f);
+        AssertRoots(Roots.V0_0_8.Analytical.FindRootsCubicDepressed(0f, 8f), -2f);
+        AssertRoots(Roots.V0_0_8.Analytical.FindRootsCubicDepressed(0f, -8f), 2f);
     }
 
     [Fact]
