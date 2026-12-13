@@ -19,7 +19,7 @@ Use both pinned Rust test suites as behavioral references. Translate tests into 
 
 ## Dependency and duplicated-version considerations
 
-The larger port graph uses both roots releases: roots 0.0.6 is required under flo_curves 0.3.1 / VisionCortex 0.9.3; roots 0.0.8 is required under flo_curves 0.8.0 / VTracer 1.0.0. Keep both public surfaces available under `Roots.V0_0_6` and `Roots.V0_0_8`; do not collapse version identities without checking API and numeric behavior. In 0.0.8, `SearchError` is root-re-exported, five iterative callbacks accept Rust `FnMut`, and quartic debug/classification behavior changed. C# uses `Func<T,T>` and shared `IFloatingPointIeee754<T>` generic math for float/double; these language/runtime mappings need explicit parity review.
+The larger port graph uses both roots releases: roots 0.0.6 is required under flo_curves 0.3.1 / VisionCortex 0.9.3; roots 0.0.8 is required under flo_curves 0.8.0 / VTracer 1.0.0. For the first combined build, the stack currently needs both Roots baselines. The shared roadmap in ../vtracer-dotnet/PORTING_PLAN.md schedules later dependency convergence; simplify the .NET public surface where consumer needs and compatibility evidence allow it. Full historical parity is not a goal by itself. In 0.0.8, `SearchError` is root-re-exported, five iterative callbacks accept Rust `FnMut`, and quartic debug/classification behavior changed. C# uses `Func<T,T>` and shared `IFloatingPointIeee754<T>` generic math for float/double; these language/runtime mappings need explicit parity review.
 
 ## Licensing and attribution
 
@@ -45,4 +45,4 @@ All public analytical and numerical APIs, including the low-level eigen Matrix/O
 
 ## First-phase non-goals
 
-No upstream edits, source copying into upstream, complex-root support, algorithm redesign, version collapse, or license change without reviewing actual source and attribution evidence. There is no claim of complete roots parity until all public APIs and baseline tests are addressed.
+No upstream edits, source copying into upstream, or complex-root support are in scope. API simplification and version convergence are allowed where they support the .NET dependency stack; record intentional compatibility changes and retain applicable source attribution. Review source provenance and notices before license changes. Release scope is driven by required downstream APIs and validated behavior; full upstream parity is not required by itself.
