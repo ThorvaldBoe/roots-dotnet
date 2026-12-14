@@ -31,9 +31,11 @@ Both pinned manifests and root license files identify BSD-2-Clause; the reposito
 - `tests/Roots.Tests/`: baseline-labeled behavioral fixtures.
 - `docs/ROOTS_BASELINE_COMPARISON.md`: version changes and parity status.
 - `docs/ROOTS_RUST_TEST_COVERAGE.md`: pinned Rust test-function to C# fixture mapping.
-- `Roots.sln`: library and test projects targeting .NET 8.
+- `Roots.sln`: library and test projects targeting .NET 10.
 
 All public analytical and numerical APIs, including the low-level eigen Matrix/Orthes/Hqr2 surface, are represented in the C# target. The 29-test C# suite maps the inline source fixtures, including numerical errors, iteration counts, both quartic classifications, Sturm, and eigen limitations. The two pinned Rust test harnesses each pass 38/38 tests. See the comparison and coverage documents for validation details.
+
+Current runtime status: both Roots projects target `net10.0`; the Release suite passes 29/29 on SDK 10.0.401 / .NET 10.0.12 (2026-12-14).
 
 ## Milestones
 
