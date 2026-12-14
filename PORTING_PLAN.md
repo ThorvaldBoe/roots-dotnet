@@ -48,3 +48,7 @@ Current runtime status: both Roots projects target `net10.0`; the Release suite 
 ## First-phase non-goals
 
 No upstream edits, source copying into upstream, or complex-root support are in scope. API simplification and version convergence are allowed where they support the .NET dependency stack; record intentional compatibility changes and retain applicable source attribution. Review source provenance and notices before license changes. Release scope is driven by required downstream APIs and validated behavior; full upstream parity is not required by itself.
+
+## NuGet packaging — 2026-12-14
+
+`Roots.NET` is configured as `0.1.0-preview.1` for local-feed validation. Its package declares `BSD-2-Clause AND MIT` and includes the project README, root BSD license, the isolated Brent MIT license, and `THIRD_PARTY_NOTICES.md`. The `net10.0` package was created successfully; its Release suite passes 29/29. It has not been published.
