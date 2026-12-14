@@ -4,6 +4,21 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PackageId>Roots.NET</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>Roots.NET contributors</Authors>
+    <Description>.NET port of the roots polynomial and numerical solver library.</Description>
+    <PackageLicenseExpression>BSD-2-Clause AND MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/ThorvaldBoe/roots-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>roots;polynomial;numerics;solver</PackageTags>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../THIRD_PARTY_NOTICES.md" Pack="true" PackagePath="THIRD_PARTY_NOTICES.md" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="LICENSE" />
+    <None Include="../../LICENSES/MIT-Brent.txt" Pack="true" PackagePath="LICENSES/MIT-Brent.txt" />
+  </ItemGroup>
 
 </Project>
