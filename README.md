@@ -4,9 +4,9 @@ A .NET port of [vorot/roots](https://github.com/vorot/roots), targeting .NET 10.
 
 ## Package status
 
-The candidate package is `Roots.NET 0.1.0-preview.1`. It has been built and validated from the coordinated local NuGet feed, but has not been published to nuget.org yet.
+[Roots.NET 0.1.0-preview.1](https://www.nuget.org/packages/Roots.NET/0.1.0-preview.1) is published on NuGet.org. The preview API may change.
 
-Planned package reference:
+Package reference:
 
 ```xml
 <PackageReference Include="Roots.NET" Version="0.1.0-preview.1" />
